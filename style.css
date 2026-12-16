@@ -1,0 +1,260 @@
+/* ============ Цвета и основа ============ */
+:root {
+  --deep: #0c2230;     /* глубокий сине-зелёный фон */
+  --deep-2: #12303f;   /* чуть светлее для чередования секций */
+  --sky: #00afca;      /* небесно-голубой, цвет флага */
+  --gold: #fec50c;     /* золото, цвет солнца на флаге */
+  --mat: #d6402b;      /* красная зона борцовского ковра */
+  --chalk: #f3efe6;    /* мел, основной текст */
+  --muted: #9db3bd;    /* приглушённый текст */
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--deep);
+  color: var(--chalk);
+  font-family: "Manrope", system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+/* Чтобы заголовки не прятались под липкой навигацией */
+section { scroll-margin-top: 64px; }
+
+/* ============ Орнамент ============ */
+.ornament { display: block; width: 100%; height: 28px; }
+
+/* ============ Навигация ============ */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(12, 34, 48, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--deep-2);
+}
+
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo {
+  font-family: "Oswald", Impact, sans-serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--chalk);
+  text-decoration: none;
+}
+
+.nav-links { display: flex; gap: 24px; }
+
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--gold); }
+
+/* ============ Общие блоки ============ */
+.wrap { max-width: 1200px; margin: 0 auto; padding: 80px 24px; }
+
+.band { background: var(--deep-2); }
+
+h2 {
+  font-family: "Oswald", Impact, sans-serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.1;
+  margin: 0 0 48px;
+}
+
+.button {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--deep);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 16px 28px;
+  border-radius: 999px;
+  border: 2px solid var(--gold);
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.button:hover { background: var(--chalk); border-color: var(--chalk); transform: translateY(-2px); }
+
+.button.ghost { background: transparent; color: var(--gold); }
+.button.ghost:hover { background: var(--gold); border-color: var(--gold); color: var(--deep); }
+
+/* ============ Главный экран ============ */
+.hero {
+  min-height: calc(100vh - 100px);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 24px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.hero h1 {
+  font-family: "Oswald", Impact, sans-serif;
+  font-weight: 700;
+  font-size: clamp(4.5rem, 15vw, 10rem);
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  margin: 0 0 24px;
+}
+
+.hero .role {
+  font-family: "Oswald", Impact, sans-serif;
+  font-weight: 500;
+  font-size: clamp(1.3rem, 3vw, 1.9rem);
+  color: var(--gold);
+  margin: 0 0 20px;
+}
+
+.hero .lead {
+  max-width: 34ch;
+  font-size: 1.15rem;
+  color: var(--muted);
+  margin: 0 0 36px;
+}
+
+/* ============ Борцовский ковёр ============ */
+.mat { width: 100%; max-width: 480px; justify-self: center; }
+.mat svg { width: 100%; height: auto; display: block; }
+
+.draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1.6s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+.draw.d2 { animation-delay: 0.35s; }
+.draw.d3 { animation-delay: 0.7s; }
+
+.sun-rays, .sun-core {
+  opacity: 0;
+  animation: appear 0.6s ease-out 1.6s forwards;
+}
+
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes appear { to { opacity: 1; } }
+
+/* ============ Принципы ============ */
+.principles { border-top: 4px solid var(--sky); }
+
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); }
+
+.trio > div { padding: 0 32px; border-left: 2px solid var(--gold); }
+.trio > div:first-child { padding-left: 0; border-left: none; }
+
+.trio h3 {
+  font-family: "Oswald", Impact, sans-serif;
+  font-weight: 700;
+  font-size: 2.4rem;
+  line-height: 1;
+  margin: 0 0 12px;
+  color: var(--sky);
+}
+
+.trio p { margin: 0; color: var(--muted); max-width: 28ch; }
+
+/* ============ Путь (временная шкала) ============ */
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 28px;
+  border-left: 3px solid var(--sky);
+  max-width: 640px;
+}
+
+.timeline li { position: relative; padding: 0 0 36px 24px; }
+.timeline li:last-child { padding-bottom: 0; }
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -38px;
+  top: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 3px solid var(--deep);
+}
+
+.year {
+  font-family: "Oswald", Impact, sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--gold);
+  display: block;
+  line-height: 1.2;
+}
+
+.timeline p { margin: 4px 0 0; color: var(--muted); }
+
+/* ============ Сейчас ============ */
+.now .wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.now p { font-size: 1.15rem; color: var(--muted); margin: 0 0 16px; max-width: 46ch; }
+.now p strong { color: var(--chalk); }
+
+/* ============ Связь ============ */
+.contact p { color: var(--muted); font-size: 1.15rem; max-width: 46ch; margin: 0 0 28px; }
+.contact-buttons { display: flex; flex-wrap: wrap; gap: 16px; }
+
+footer {
+  border-top: 1px solid var(--deep-2);
+  padding: 28px 24px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ============ Телефоны ============ */
+@media (max-width: 820px) {
+  .nav-links { gap: 14px; font-size: 0.9rem; }
+  .hero { grid-template-columns: 1fr; gap: 32px; min-height: 0; }
+  .mat { max-width: 340px; }
+  .trio { grid-template-columns: 1fr; gap: 32px; }
+  .trio > div { padding: 24px 0 0; border-left: none; border-top: 2px solid var(--gold); }
+  .trio > div:first-child { padding-top: 0; border-top: none; }
+  .now .wrap { grid-template-columns: 1fr; gap: 16px; }
+  .wrap { padding: 56px 24px; }
+}
+
+@media (max-width: 520px) {
+  .logo { display: none; }
+  .nav-inner { justify-content: center; }
+}
+
+/* ============ Для тех, кто отключил анимации ============ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .draw { animation: none; stroke-dashoffset: 0; }
+  .sun-rays, .sun-core { animation: none; opacity: 1; }
+  .button, .nav-links a { transition: none; }
+}
